@@ -1,11 +1,11 @@
-import React, { Suspense, useMemo } from "react";
+import React from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import AppLayout from "./components/AppLayout.jsx";
 import "./App.css";
 import ErrorBoundary from "./components/ErrorBoundary.jsx";
 import LoadingCard from "./components/LoadingCard.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
-import { getUser, isAuthenticated } from "./utils/auth.js";
+import { getUser } from "./utils/auth.js";
 import { NavigationEventListener } from "./utils/navigationEvents.js";
 import Login from "./pages/Login.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
@@ -37,8 +37,7 @@ function Remote2Wrapper({ user }) {
 }
 
 export default function App() {
-  const user = useMemo(() => getUser(), []);
-  const isAuth = useMemo(() => isAuthenticated(), []);
+  const user = getUser();
 
   return (
     <div className="app-shell">
@@ -47,7 +46,7 @@ export default function App() {
       <Routes>
         <Route path="/login" element={<Login />} />
 
-        <Route element={<ProtectedRoute isAuthenticated={isAuth} />}>
+        <Route element={<ProtectedRoute />}>
           <Route element={<AppLayout user={user} />}>
             <Route index element={<Navigate to="/dashboard" replace />} />
             <Route path="dashboard" element={<Dashboard user={user} />} />
