@@ -8,7 +8,7 @@ export default function LeadForm({ initial, onSubmit, onCancel }) {
     phone: initial.phone || "",
     status: initial.status || "New",
     source: initial.source || "Website",
-    assignedTo: initial.assignedTo || "Sai Kumar",
+    assignedTo: initial.assignedTo || "Vinay",
     dealValue: initial.dealValue || 0,
     notes: initial.notes || "",
   });

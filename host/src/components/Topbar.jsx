@@ -17,7 +17,7 @@ export default function Topbar({ user }) {
         <div className="topbar-profile">
           <div className="avatar">{user?.avatar || "SK"}</div>
           <div>
-            <span>{user?.name || "Sai Kumar"}</span>
+            <span>{user?.name || "Vinay"}</span>
             <small>{user?.role || "Sales Manager"}</small>
           </div>
         </div>

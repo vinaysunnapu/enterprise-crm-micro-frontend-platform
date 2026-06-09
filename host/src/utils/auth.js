@@ -5,7 +5,7 @@ const validCredentials = {
   email: "admin@crm.com",
   password: "admin123",
   user: {
-    name: "Sai Kumar",
+    name: "Vinay",
     role: "Sales Manager",
     email: "admin@crm.com",
     avatar: "SK",
