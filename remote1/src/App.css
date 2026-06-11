@@ -297,3 +297,63 @@ select {
     justify-content: stretch;
   }
 }
+
+body.theme-light {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-soft: rgba(15, 23, 42, 0.04);
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: rgba(15, 23, 42, 0.12);
+  --panel-border: rgba(15, 23, 42, 0.08);
+  --accent: #4f46e5;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+body.theme-dark {
+  --bg: #07111c;
+  --surface: #0b1725;
+  --surface-soft: rgba(255, 255, 255, 0.05);
+  --text: #edf2ff;
+  --muted: #a9b7d4;
+  --border: rgba(255, 255, 255, 0.08);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --accent: #4f86ff;
+  background: #07111c;
+  color: #edf2ff;
+}
+
+.remote-shell {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.remote-header,
+.remote-content,
+.page-card,
+.card,
+.kpi-card,
+.analytics-card,
+.chart-card,
+.pipeline-column,
+.filter-row input,
+.filter-row select,
+.remote-nav a,
+.icon-button,
+.remote-header-right {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.remote-nav a,
+.icon-button {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.muted,
+.eyebrow {
+  color: var(--muted);
+}

@@ -1,7 +1,12 @@
 import React from "react";
-import { Bell, Search } from "lucide-react";
+import { useDispatch, useSelector } from "react-redux";
+import { Bell, Search, Moon, Sun } from "lucide-react";
+import { toggleTheme } from "../store/themeSlice.js";
 
 export default function Topbar({ user }) {
+  const themeMode = useSelector((state) => state.theme.mode);
+  const dispatch = useDispatch();
+
   return (
     <div className="topbar">
       <div className="topbar-search">
@@ -10,6 +15,10 @@ export default function Topbar({ user }) {
       </div>
 
       <div className="topbar-actions">
+        <button type="button" className="icon-button" onClick={() => dispatch(toggleTheme())}>
+          {themeMode === "light" ? <Sun size={20} /> : <Moon size={20} />}
+        </button>
+
         <button type="button" className="icon-button">
           <Bell size={20} />
         </button>

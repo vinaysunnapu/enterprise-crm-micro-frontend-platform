@@ -1,4 +1,5 @@
-import React, { Suspense } from "react";
+import React, { Suspense, useEffect } from "react";
+import { useSelector } from "react-redux";
 import { Navigate, Route, Routes } from "react-router-dom";
 import AppLayout from "./components/AppLayout.jsx";
 import "./App.css";
@@ -38,9 +39,15 @@ function Remote2Wrapper({ user }) {
 
 export default function App() {
   const user = getUser();
+  const themeMode = useSelector((state) => state.theme.mode);
+
+  useEffect(() => {
+    document.body.classList.toggle("theme-light", themeMode === "light");
+    document.body.classList.toggle("theme-dark", themeMode === "dark");
+  }, [themeMode]);
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell theme-${themeMode}`}>
       <NavigationEventListener />
 
       <Routes>
