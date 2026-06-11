@@ -6,17 +6,17 @@ const themeSlice = createSlice({
     mode: "dark",
   },
   reducers: {
-    setDark(state) {
-      state.mode = "dark";
-    },
-    setLight(state) {
-      state.mode = "light";
-    },
+    // setDark(state) {
+    //   state.mode = "dark";
+    // },
+    // setLight(state) {
+    //   state.mode = "light";
+    // },
     toggleTheme(state) {
       state.mode = state.mode === "light" ? "dark" : "light";
     },
   },
 });
 
-export const { setDark, setLight, toggleTheme } = themeSlice.actions;
+export const { toggleTheme } = themeSlice.actions;
 export default themeSlice.reducer;

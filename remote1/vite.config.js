@@ -11,7 +11,7 @@ export default defineConfig({
       exposes: {
         "./Remote1App": "./src/Remote1App.jsx",
       },
-      shared: ["react", "react-dom", "react-router-dom"],
+      shared: ["react", "react-dom", "react-router-dom", "@reduxjs/toolkit", "react-redux"],
     }),
   ],
   server: {

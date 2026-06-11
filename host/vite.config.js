@@ -11,7 +11,7 @@ export default defineConfig({
         remote1: "http://localhost:3001/assets/remoteEntry.js",
         remote2: "http://localhost:3002/assets/remoteEntry.js",
       },
-      shared: ["react", "react-dom", "react-router-dom"],
+      shared: ["react", "react-dom", "react-router-dom", "@reduxjs/toolkit", "react-redux"],
     }),
   ],
   server: {
